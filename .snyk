@@ -5,12 +5,17 @@ exclude:
   global:
     - vendor/k8s.io/apiserver/pkg/audit/format.go
     - vendor/k8s.io/apiserver/pkg/server/storage/storage_factory.go
+    # Post-quantum crypto: upstream k8s uses RSA/ECDSA for key generation; no PQC alternative available yet
+    - vendor/k8s.io/client-go/util/cert/cert.go
     - vendor/k8s.io/client-go/util/cert/server_inspection.go
+    - vendor/k8s.io/client-go/util/keyutil/key.go
     - vendor/k8s.io/csi-translation-lib/plugins/rbd.go
     - vendor/k8s.io/klog/v2/klog_file.go
     - vendor/k8s.io/kubernetes/pkg/volume/util/attach_limit.go
     - vendor/sigs.k8s.io/controller-runtime/pkg/envtest/crd.go
     - vendor/sigs.k8s.io/controller-runtime/pkg/envtest/webhook.go
+    # Post-quantum crypto: upstream k8s uses RSA/ECDSA for key generation; no PQC alternative available yet
+    - vendor/sigs.k8s.io/controller-runtime/pkg/internal/testing/certs/tinyca.go
     - vendor/sigs.k8s.io/controller-runtime/pkg/internal/testing/process/process.go
     - vendor/sigs.k8s.io/controller-runtime/pkg/log/log.go
     - vendor/sigs.k8s.io/controller-runtime/pkg/webhook/server.go
